@@ -1,0 +1,410 @@
+:root {
+    --huawei-red: #ff3f3f;
+    --huawei-dark: #000000;
+    --huawei-light: #ffffff;
+    --huawei-accent: #eb0000;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--huawei-dark);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+    width: 100%;
+    max-width: 100vw;
+}
+
+.navbar-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    max-width: 100vw;
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    position: relative;
+}
+
+.nav-brand {
+    z-index: 10;
+}
+
+.logo {
+    height: 80px;
+    width: auto;
+    max-width: 100%;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    padding: 0.5rem 0;
+    position: relative;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: var(--huawei-accent);
+}
+
+@media (max-width: 1100px) {
+    .navbar {
+        padding: 1rem 1.5rem;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+    }
+}
+
+.introduction-section {
+    width: 100%;
+    height: 60vh;
+    margin-top: 100px;
+    padding: 120px 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-background {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(800px, 90vw); 
+    height: min(800px, 90vw); 
+    max-width: 800px;
+    max-height: 800px;
+    background: radial-gradient(circle, var(--huawei-accent) 0%, transparent 50%);
+    opacity: 0.2;
+    filter: blur(80px);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.2;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.3;
+    }
+}
+
+.introduction-container {
+    max-width: 90%;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.introduction-title {
+    font-size: clamp(2rem, 5vw, 3.5rem); 
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-align: left;
+    color: var(--huawei-light);
+    line-height: 1.2;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.introduction-description {
+    font-size: clamp(1rem, 2vw, 1.25rem); 
+    font-weight: 400;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 100%;
+    width: 100%;
+    word-wrap: break-word;
+}
+
+.solutions-section {
+    width: 100%;
+    padding: 100px 20px;
+    z-index: -1;
+}
+
+.solutions-container {
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.solutions-title {
+    font-size: clamp(1.8rem, 4vw, 2.5rem); 
+    font-weight: 700;
+    margin-bottom: 60px;
+    text-align: left;
+    color: var(--huawei-light);
+}
+
+.solutions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 30px;
+}
+
+.solution-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 40px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    max-width: 100%;
+    overflow: hidden;
+    text-align: center;
+    border-radius: 40px;
+}
+
+.solution-card:hover {
+    border-color: var(--huawei-red);
+    background-color: rgba(255, 63, 63, 0.05);
+    transform: translateY(-5px);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--huawei-light);
+    word-wrap: break-word;
+}
+
+.card-description {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+}
+
+@media (max-width: 1100px) {
+    .introduction-section {
+        padding: 80px 20px;
+    }
+    
+    .introduction-title {
+        font-size: clamp(1.5rem, 4vw, 2rem);
+    }
+    
+    .introduction-description {
+        font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        max-width: 100%;
+    }
+    
+    .solutions-section {
+        padding: 80px 20px;
+    }
+    
+    .solutions-title {
+        font-size: clamp(1.5rem, 3.5vw, 2rem);
+        margin-bottom: 40px;
+    }
+    
+    .solutions-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .solution-card {
+        padding: 35px 25px;
+    }
+    
+    .glow-background {
+        filter: blur(60px);
+        width: min(600px, 90vw);
+        height: min(600px, 90vw);
+    }
+}
+
+@media (max-width: 480px) {
+    .introduction-section {
+        padding: 60px 15px;
+        margin-top: 80px;
+    }
+    
+    .introduction-title {
+        font-size: 1.8rem;
+    }
+    
+    .introduction-description {
+        font-size: 1rem;
+    }
+    
+    .solutions-section {
+        padding: 60px 15px;
+    }
+    
+    .solutions-title {
+        font-size: 1.8rem;
+        margin-bottom: 30px;
+    }
+    
+    .solution-card {
+        padding: 25px 20px;
+    }
+    
+    .glow-background {
+        filter: blur(40px);
+        width: min(400px, 90vw);
+        height: min(400px, 90vw);
+    }
+}
+
+.site-footer {
+    background: var(--huawei-dark);
+    padding: 40px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--huawei-accent);
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.footer-logo {
+    margin-bottom: 25px;
+}
+
+.footer-logo img {
+    opacity: 0.9;
+    transition: all 0.3s ease;
+    max-width: 100%;
+    height: auto;
+}
+
+.footer-logo img:hover {
+    opacity: 1;
+    transform: scale(1.03);
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-bottom: 30px;
+}
+
+.footer-links a {
+    color: #a0aec0;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 5px 0;
+    white-space: nowrap;
+}
+
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--huawei-accent);
+    transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--huawei-light);
+}
+
+.footer-links a:hover::after {
+    width: 100%;
+}
+
+.copyright {
+    color: #718096;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    line-height: 1.6;
+    word-wrap: break-word;
+}
+
+@media (max-width: 1100px) {
+    .site-footer {
+        padding: 20px 10px;
+    }
+
+    .footer-logo {
+        margin-bottom: 15px;
+    }
+
+    .footer-links {
+        gap: 20px;
+        margin-bottom: 15px;
+    }
+
+    .footer-links a {
+        font-size: 0.9rem;
+    }
+
+    .copyright {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-links {
+        gap: 15px;
+    }
+    
+    .footer-links a {
+        font-size: 0.85rem;
+    }
+}
